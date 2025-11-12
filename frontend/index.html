@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot 2 Tay - Động Học Thuận</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Robot 2 Tay - Hệ Thống Động Học Thuận</h1>
+            <p>Nhập bảng D-H và kiểm tra cấu hình robot</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Configuration -->
+            <div class="left-panel">
+                <div class="config-section">
+                    <h2>Cấu hình Robot</h2>
+
+                    <!-- Arm Selection -->
+                    <div class="arm-selector">
+                        <button class="arm-btn active" data-arm="left">Tay Trái</button>
+                        <button class="arm-btn" data-arm="right">Tay Phải</button>
+                    </div>
+
+                    <!-- Base Position Configuration -->
+                    <div class="base-config">
+                        <h3>Vị trí gốc tọa độ tay (Base Position)</h3>
+                        <div class="input-group">
+                            <label>X (m):</label>
+                            <input type="number" step="0.001" value="0" class="base-x" data-arm="left">
+                        </div>
+                        <div class="input-group">
+                            <label>Y (m):</label>
+                            <input type="number" step="0.001" value="0" class="base-y" data-arm="left">
+                        </div>
+                        <div class="input-group">
+                            <label>Z (m):</label>
+                            <input type="number" step="0.001" value="0" class="base-z" data-arm="left">
+                        </div>
+                    </div>
+
+                    <!-- DH Parameters Table -->
+                    <div class="dh-config">
+                        <h3>Bảng Thông Số D-H (Modified DH)</h3>
+                        <p class="dh-info">θi quay quanh Zi | di dọc Zi | ai dọc Xi-1 | αi quanh Xi-1</p>
+
+                        <div class="dh-table-container">
+                            <table class="dh-table" data-arm="left">
+                                <thead>
+                                    <tr>
+                                        <th>Khớp</th>
+                                        <th>θ offset</th>
+                                        <th>d</th>
+                                        <th>a</th>
+                                        <th>α</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dh-table-body-left">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button class="btn-primary" id="apply-config">Áp dụng cấu hình</button>
+                    </div>
+
+                    <!-- Joint Angles Control -->
+                    <div class="joint-control">
+                        <h3>Điều khiển góc khớp</h3>
+                        <div id="joint-sliders-left" class="joint-sliders">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- End Effector Position Display -->
+                    <div class="ee-position">
+                        <h3>Vị trí End Effector</h3>
+                        <div class="ee-info">
+                            <div class="ee-row">
+                                <span>X:</span>
+                                <span id="ee-x-left">0.000 m</span>
+                            </div>
+                            <div class="ee-row">
+                                <span>Y:</span>
+                                <span id="ee-y-left">0.000 m</span>
+                            </div>
+                            <div class="ee-row">
+                                <span>Z:</span>
+                                <span id="ee-z-left">0.000 m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: 3D Visualization -->
+            <div class="right-panel">
+                <div class="viewport-container">
+                    <h2>Mô phỏng 3D</h2>
+                    <div id="viewport"></div>
+                    <div class="viewport-controls">
+                        <button id="reset-view">Reset Camera</button>
+                        <button id="toggle-grid">Ẩn/Hiện lưới</button>
+                        <label>
+                            <input type="checkbox" id="show-frames" checked>
+                            Hiển thị hệ tọa độ
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js for 3D visualization -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Main application scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/visualization.js"></script>
+</body>
+</html>
